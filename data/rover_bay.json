@@ -1,0 +1,175 @@
+{
+"Name": "MarsRoverBay_Garage",
+"Type": "Procedural",
+"Parts": [
+{
+"Id": "bay_foundation",
+"ParentId": null,
+"Shape": "Box",
+"Position": [0, 0.1, 0],
+"Rotation": [0, 0, 0],
+"Scale": [10, 0.2, 12],
+"ColorHex": "#333333",
+"Material": "Metal",
+"Operation": "Union"
+},
+{
+"Id": "wall_left",
+"ParentId": null,
+"Shape": "Box",
+"Position": [4.5, 2.5, 0],
+"Rotation": [0, 0, 0],
+"Scale": [1, 5, 12],
+"ColorHex": "#E0E0E0",
+"Material": "Metal",
+"Operation": "Union"
+},
+{
+"Id": "wall_right",
+"ParentId": null,
+"Shape": "Box",
+"Position": [-4.5, 2.5, 0],
+"Rotation": [0, 0, 0],
+"Scale": [1, 5, 12],
+"ColorHex": "#E0E0E0",
+"Material": "Metal",
+"Operation": "Union"
+},
+{
+"Id": "wall_rear",
+"ParentId": null,
+"Shape": "Box",
+"Position": [0, 2.5, -5.5],
+"Rotation": [0, 0, 0],
+"Scale": [8, 5, 1],
+"ColorHex": "#E0E0E0",
+"Material": "Metal",
+"Operation": "Union"
+},
+{
+"Id": "roof_plate",
+"ParentId": null,
+"Shape": "Box",
+"Position": [0, 5.0, 0],
+"Rotation": [0, 0, 0],
+"Scale": [10, 0.2, 12],
+"ColorHex": "#CCCCCC",
+"Material": "Metal",
+"Operation": "Union"
+},
+{
+"Id": "bay_door",
+"ParentId": null,
+"Shape": "Box",
+"Position": [0, 2.5, 5.6],
+"Rotation": [0, 0, 0],
+"Scale": [8, 4.8, 0.2],
+"ColorHex": "#CC5500",
+"Material": "Metal",
+"Operation": "Union"
+},
+{
+"Id": "internal_charging_station",
+"ParentId": null,
+"Shape": "Box",
+"Position": [3.5, 1.0, -4.5],
+"Rotation": [0, 0, 0],
+"Scale": [1, 2, 1],
+"ColorHex": "#1A1A1A",
+"Material": "Plastic",
+"Operation": "Union"
+},
+{
+"Id": "charging_cable",
+"ParentId": null,
+"Shape": "Capsule",
+"Position": [2.8, 1.0, -4.5],
+"Rotation": [0, 0, 90],
+"Scale": [0.1, 1.5, 0.1],
+"ColorHex": "#FFD700",
+"Material": "Rubber",
+"Operation": "Union"
+},
+{
+"Id": "exterior_floodlight",
+"ParentId": null,
+"Shape": "Box",
+"Position": [0, 5.2, 5.8],
+"Rotation": [20, 0, 0],
+"Scale": [2, 0.3, 0.3],
+"ColorHex": "#FFFFFF",
+"Material": "Glow",
+"Operation": "Union"
+},
+{
+"Id": "vent_module",
+"ParentId": null,
+"Shape": "Cylinder",
+"Position": [-3.5, 5.3, -3],
+"Rotation": [0, 0, 0],
+"Scale": [1.5, 0.4, 1.5],
+"ColorHex": "#555555",
+"Material": "Metal",
+"Operation": "Union"
+},
+{
+"Id": "comms_stub",
+"ParentId": null,
+"Shape": "Cylinder",
+"Position": [4.0, 6.0, 5],
+"Rotation": [0, 0, 0],
+"Scale": [0.1, 2.0, 0.1],
+"ColorHex": "#999999",
+"Material": "Metal",
+"Operation": "Union"
+},
+{
+"Id": "door_status_light",
+"ParentId": null,
+"Shape": "Sphere",
+"Position": [-3.5, 4.5, 5.8],
+"Rotation": [0, 0, 0],
+"Scale": [0.3, 0.3, 0.1],
+"ColorHex": "#FF0000",
+"Material": "Glow",
+"Operation": "Union"
+}
+],
+"Timeline": [
+{
+"Time": 0.0,
+"Action": "Move",
+"TargetId": "bay_door",
+"Value": [0, 2.5, 5.6],
+"Duration": 1.0
+},
+{
+"Time": 1.0,
+"Action": "Move",
+"TargetId": "bay_door",
+"Value": [0, 6.8, 5.6],
+"Duration": 3.0
+},
+{
+"Time": 1.0,
+"Action": "Color",
+"TargetId": "door_status_light",
+"Value": [0, 255, 0],
+"Duration": 0.5
+},
+{
+"Time": 4.0,
+"Action": "Move",
+"TargetId": "bay_door",
+"Value": [0, 2.5, 5.6],
+"Duration": 3.0
+},
+{
+"Time": 6.5,
+"Action": "Color",
+"TargetId": "door_status_light",
+"Value": [255, 0, 0],
+"Duration": 0.5
+}
+]
+}

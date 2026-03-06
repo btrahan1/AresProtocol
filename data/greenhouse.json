@@ -1,0 +1,168 @@
+{
+"Name": "MarsGreenhouse_BioDome",
+"Type": "Procedural",
+"Parts": [
+{
+"Id": "gh_foundation",
+"ParentId": null,
+"Shape": "Box",
+"Position": [0, 0.1, 0],
+"Rotation": [0, 0, 0],
+"Scale": [10.0, 0.2, 10.0],
+"ColorHex": "#444444",
+"Material": "Metal",
+"Operation": "Union"
+},
+{
+"Id": "gh_main_glass",
+"ParentId": null,
+"Shape": "Cylinder",
+"Position": [0, 2.5, 0],
+"Rotation": [0, 0, 0],
+"Scale": [8.5, 4.8, 8.5],
+"ColorHex": "#AADDFF",
+"Material": "Glass",
+"Operation": "Union"
+},
+{
+"Id": "gh_dome_top",
+"ParentId": null,
+"Shape": "Sphere",
+"Position": [0, 4.8, 0],
+"Rotation": [0, 0, 0],
+"Scale": [8.5, 3.5, 8.5],
+"ColorHex": "#AADDFF",
+"Material": "Glass",
+"Operation": "Union"
+},
+{
+"Id": "frame_ring_mid",
+"ParentId": null,
+"Shape": "Torus",
+"Position": [0, 4.8, 0],
+"Rotation": [0, 0, 0],
+"Scale": [8.6, 0.2, 8.6],
+"ColorHex": "#FFFFFF",
+"Material": "Metal",
+"Operation": "Union"
+},
+{
+"Id": "planter_bed_center",
+"ParentId": null,
+"Shape": "Cylinder",
+"Position": [0, 0.6, 0],
+"Rotation": [0, 0, 0],
+"Scale": [3.0, 0.8, 3.0],
+"ColorHex": "#3D2B1F",
+"Material": "Plastic",
+"Operation": "Union"
+},
+{
+"Id": "planter_bed_outer_1",
+"ParentId": null,
+"Shape": "Box",
+"Position": [3.2, 0.5, 0],
+"Rotation": [0, 0, 0],
+"Scale": [1.2, 0.6, 6.0],
+"ColorHex": "#3D2B1F",
+"Material": "Plastic",
+"Operation": "Union"
+},
+{
+"Id": "planter_bed_outer_2",
+"ParentId": null,
+"Shape": "Box",
+"Position": [-3.2, 0.5, 0],
+"Rotation": [0, 0, 0],
+"Scale": [1.2, 0.6, 6.0],
+"ColorHex": "#3D2B1F",
+"Material": "Plastic",
+"Operation": "Union"
+},
+{
+"Id": "crop_row_center",
+"ParentId": null,
+"Shape": "Sphere",
+"Position": [0, 1.1, 0],
+"Rotation": [0, 0, 0],
+"Scale": [2.5, 0.4, 2.5],
+"ColorHex": "#228B22",
+"Material": "Plastic",
+"Operation": "Union"
+},
+{
+"Id": "growth_light_support",
+"ParentId": null,
+"Shape": "Cylinder",
+"Position": [0, 5.5, 0],
+"Rotation": [0, 0, 0],
+"Scale": [0.1, 2.0, 0.1],
+"ColorHex": "#CCCCCC",
+"Material": "Metal",
+"Operation": "Union"
+},
+{
+"Id": "growth_light_bulb",
+"ParentId": null,
+"Shape": "Box",
+"Position": [0, 4.5, 0],
+"Rotation": [0, 0, 0],
+"Scale": [2.0, 0.1, 2.0],
+"ColorHex": "#FF00FF",
+"Material": "Glow",
+"Operation": "Union"
+},
+{
+"Id": "hydro_pipe_l",
+"ParentId": null,
+"Shape": "Capsule",
+"Position": [2.5, 0.3, 3.0],
+"Rotation": [90, 0, 0],
+"Scale": [0.15, 7.0, 0.15],
+"ColorHex": "#FFFFFF",
+"Material": "Rubber",
+"Operation": "Union"
+},
+{
+"Id": "air_regulator",
+"ParentId": null,
+"Shape": "Box",
+"Position": [0, 1.0, -4.3],
+"Rotation": [0, 0, 0],
+"Scale": [1.5, 1.5, 0.8],
+"ColorHex": "#E0E0E0",
+"Material": "Metal",
+"Operation": "Union"
+}
+],
+"Timeline": [
+{
+"Time": 0.0,
+"Action": "Color",
+"TargetId": "growth_light_bulb",
+"Value": [255, 0, 255],
+"Duration": 2.0
+},
+{
+"Time": 2.0,
+"Action": "Color",
+"TargetId": "growth_light_bulb",
+"Value": [200, 0, 200],
+"Duration": 2.0
+},
+{
+"Time": 0.0,
+"Action": "Scale",
+"TargetId": "crop_row_center",
+"Value": [2.5, 0.4, 2.5],
+"Duration": 5.0
+},
+{
+"Time": 5.0,
+"Action": "Scale",
+"TargetId": "crop_row_center",
+"Value": [2.6, 0.6, 2.6],
+"Duration": 5.0
+}
+]
+}

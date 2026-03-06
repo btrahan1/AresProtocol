@@ -1,0 +1,164 @@
+{
+"Name": "MarsDefensiveTurret_Sentinel",
+"Type": "Procedural",
+"Parts": [
+{
+"Id": "turret_base_plate",
+"ParentId": null,
+"Shape": "Box",
+"Position": [0, 0.1, 0],
+"Rotation": [0, 0, 0],
+"Scale": [2.5, 0.2, 2.5],
+"ColorHex": "#2C2C2C",
+"Material": "Metal",
+"Operation": "Union"
+},
+{
+"Id": "turret_pedestal",
+"ParentId": null,
+"Shape": "Cylinder",
+"Position": [0, 0.6, 0],
+"Rotation": [0, 0, 0],
+"Scale": [0.8, 1.0, 0.8],
+"ColorHex": "#4A4A4A",
+"Material": "Metal",
+"Operation": "Union"
+},
+{
+"Id": "swivel_joint",
+"ParentId": null,
+"Shape": "Cylinder",
+"Position": [0, 1.2, 0],
+"Rotation": [0, 0, 0],
+"Scale": [1.1, 0.4, 1.1],
+"ColorHex": "#636363",
+"Material": "Metal",
+"Operation": "Union"
+},
+{
+"Id": "gun_chassis",
+"ParentId": "swivel_joint",
+"Shape": "Box",
+"Position": [0, 0.4, 0],
+"Rotation": [0, 0, 0],
+"Scale": [1.2, 0.8, 1.5],
+"ColorHex": "#8B0000",
+"Material": "Metal",
+"Operation": "Union"
+},
+{
+"Id": "barrel_left",
+"ParentId": "gun_chassis",
+"Shape": "Cylinder",
+"Position": [0.35, 0.1, 1.0],
+"Rotation": [90, 0, 0],
+"Scale": [0.2, 2.0, 0.2],
+"ColorHex": "#1A1A1A",
+"Material": "Metal",
+"Operation": "Union"
+},
+{
+"Id": "barrel_right",
+"ParentId": "gun_chassis",
+"Shape": "Cylinder",
+"Position": [-0.35, 0.1, 1.0],
+"Rotation": [90, 0, 0],
+"Scale": [0.2, 2.0, 0.2],
+"ColorHex": "#1A1A1A",
+"Material": "Metal",
+"Operation": "Union"
+},
+{
+"Id": "muzzle_brake_l",
+"ParentId": "barrel_left",
+"Shape": "Torus",
+"Position": [0, 1.0, 0],
+"Rotation": [0, 0, 0],
+"Scale": [0.25, 0.1, 0.25],
+"ColorHex": "#FFD700",
+"Material": "Metal",
+"Operation": "Union"
+},
+{
+"Id": "muzzle_brake_r",
+"ParentId": "barrel_right",
+"Shape": "Torus",
+"Position": [0, 1.0, 0],
+"Rotation": [0, 0, 0],
+"Scale": [0.25, 0.1, 0.25],
+"ColorHex": "#FFD700",
+"Material": "Metal",
+"Operation": "Union"
+},
+{
+"Id": "optic_housing",
+"ParentId": "gun_chassis",
+"Shape": "Box",
+"Position": [0.4, 0.5, 0.4],
+"Rotation": [0, 0, 0],
+"Scale": [0.3, 0.3, 0.3],
+"ColorHex": "#333333",
+"Material": "Plastic",
+"Operation": "Union"
+},
+{
+"Id": "sensor_lens",
+"ParentId": "optic_housing",
+"Shape": "Sphere",
+"Position": [0, 0, 0.15],
+"Rotation": [0, 0, 0],
+"Scale": [0.2, 0.2, 0.1],
+"ColorHex": "#00F2FF",
+"Material": "Glow",
+"Operation": "Union"
+},
+{
+"Id": "power_cable",
+"ParentId": null,
+"Shape": "Capsule",
+"Position": [0, 0.5, -0.6],
+"Rotation": [15, 0, 0],
+"Scale": [0.1, 1.2, 0.1],
+"ColorHex": "#222222",
+"Material": "Rubber",
+"Operation": "Union"
+}
+],
+"Timeline": [
+{
+"Time": 0.0,
+"Action": "Rotate",
+"TargetId": "swivel_joint",
+"Value": [0, 45, 0],
+"Duration": 2.0
+},
+{
+"Time": 2.0,
+"Action": "Rotate",
+"TargetId": "swivel_joint",
+"Value": [0, -45, 0],
+"Duration": 4.0
+},
+{
+"Time": 6.0,
+"Action": "Rotate",
+"TargetId": "swivel_joint",
+"Value": [0, 0, 0],
+"Duration": 2.0
+},
+{
+"Time": 1.0,
+"Action": "Scale",
+"TargetId": "sensor_lens",
+"Value": [0.25, 0.25, 0.1],
+"Duration": 0.5
+},
+{
+"Time": 1.5,
+"Action": "Scale",
+"TargetId": "sensor_lens",
+"Value": [0.2, 0.2, 0.1],
+"Duration": 0.5
+}
+]
+}

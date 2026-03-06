@@ -1,0 +1,210 @@
+{
+"Name": "MarsRepairBot_Fixer",
+"Type": "Procedural",
+"Parts": [
+{
+"Id": "chassis_base",
+"ParentId": null,
+"Shape": "Box",
+"Position": [0, 0.15, 0],
+"Rotation": [0, 0, 0],
+"Scale": [0.8, 0.3, 0.8],
+"ColorHex": "#333333",
+"Material": "Metal",
+"Operation": "Union"
+},
+{
+"Id": "main_body",
+"ParentId": null,
+"Shape": "Cylinder",
+"Position": [0, 0.6, 0],
+"Rotation": [0, 0, 0],
+"Scale": [0.7, 0.6, 0.7],
+"ColorHex": "#FFD700",
+"Material": "Metal",
+"Operation": "Union"
+},
+{
+"Id": "sensor_head",
+"ParentId": null,
+"Shape": "Sphere",
+"Position": [0, 1.0, 0],
+"Rotation": [0, 0, 0],
+"Scale": [0.5, 0.4, 0.5],
+"ColorHex": "#E0E0E0",
+"Material": "Plastic",
+"Operation": "Union"
+},
+{
+"Id": "eye_lens",
+"ParentId": null,
+"Shape": "Sphere",
+"Position": [0, 1.05, 0.22],
+"Rotation": [0, 0, 0],
+"Scale": [0.15, 0.15, 0.1],
+"ColorHex": "#00F2FF",
+"Material": "Glow",
+"Operation": "Union"
+},
+{
+"Id": "arm_shoulder",
+"ParentId": null,
+"Shape": "Sphere",
+"Position": [0.35, 0.7, 0],
+"Rotation": [0, 0, 0],
+"Scale": [0.2, 0.2, 0.2],
+"ColorHex": "#444444",
+"Material": "Metal",
+"Operation": "Union"
+},
+{
+"Id": "arm_upper",
+"ParentId": "arm_shoulder",
+"Shape": "Capsule",
+"Position": [0.2, 0.2, 0],
+"Rotation": [0, 0, -45],
+"Scale": [0.1, 0.6, 0.1],
+"ColorHex": "#FFD700",
+"Material": "Metal",
+"Operation": "Union"
+},
+{
+"Id": "arm_lower",
+"ParentId": "arm_upper",
+"Shape": "Capsule",
+"Position": [0, 0.5, 0],
+"Rotation": [0, 0, 90],
+"Scale": [0.08, 0.5, 0.08],
+"ColorHex": "#FFD700",
+"Material": "Metal",
+"Operation": "Union"
+},
+{
+"Id": "welder_tool",
+"ParentId": "arm_lower",
+"Shape": "Cylinder",
+"Position": [0, 0.3, 0],
+"Rotation": [0, 0, 0],
+"Scale": [0.12, 0.2, 0.12],
+"ColorHex": "#222222",
+"Material": "Metal",
+"Operation": "Union"
+},
+{
+"Id": "welding_spark",
+"ParentId": "welder_tool",
+"Shape": "Sphere",
+"Position": [0, 0.15, 0],
+"Rotation": [0, 0, 0],
+"Scale": [0.05, 0.05, 0.05],
+"ColorHex": "#FFFFFF",
+"Material": "Glow",
+"Operation": "Union"
+},
+{
+"Id": "antenna_base",
+"ParentId": null,
+"Shape": "Cylinder",
+"Position": [-0.2, 1.2, -0.1],
+"Rotation": [0, 0, 0],
+"Scale": [0.05, 0.1, 0.05],
+"ColorHex": "#111111",
+"Material": "Plastic",
+"Operation": "Union"
+},
+{
+"Id": "antenna_wire",
+"ParentId": null,
+"Shape": "Cylinder",
+"Position": [-0.2, 1.4, -0.1],
+"Rotation": [0, 0, 0],
+"Scale": [0.01, 0.4, 0.01],
+"ColorHex": "#AAAAAA",
+"Material": "Metal",
+"Operation": "Union"
+},
+{
+"Id": "warning_strobe",
+"ParentId": null,
+"Shape": "Sphere",
+"Position": [0, 1.2, 0],
+"Rotation": [0, 0, 0],
+"Scale": [0.1, 0.05, 0.1],
+"ColorHex": "#FF8800",
+"Material": "Glow",
+"Operation": "Union"
+}
+],
+"Timeline": [
+{
+"Time": 0.0,
+"Action": "Rotate",
+"TargetId": "arm_shoulder",
+"Value": [0, 0, 30],
+"Duration": 1.0
+},
+{
+"Time": 1.0,
+"Action": "Rotate",
+"TargetId": "arm_shoulder",
+"Value": [0, 0, -10],
+"Duration": 1.0
+},
+{
+"Time": 0.0,
+"Action": "Color",
+"TargetId": "welding_spark",
+"Value": [255, 255, 255],
+"Duration": 0.1
+},
+{
+"Time": 0.1,
+"Action": "Color",
+"TargetId": "welding_spark",
+"Value": [0, 150, 255],
+"Duration": 0.1
+},
+{
+"Time": 0.2,
+"Action": "Scale",
+"TargetId": "welding_spark",
+"Value": [0.2, 0.2, 0.2],
+"Duration": 0.05
+},
+{
+"Time": 0.25,
+"Action": "Scale",
+"TargetId": "welding_spark",
+"Value": [0.01, 0.01, 0.01],
+"Duration": 0.05
+},
+{
+"Time": 0.0,
+"Action": "Color",
+"TargetId": "warning_strobe",
+"Value": [255, 136, 0],
+"Duration": 0.5
+},
+{
+"Time": 0.5,
+"Action": "Color",
+"TargetId": "warning_strobe",
+"Value": [50, 20, 0],
+"Duration": 0.5
+},
+{
+"Time": 0.0,
+"Action": "Move",
+"TargetId": "chassis_base",
+"Value": [0, 0.25, 0],
+"Duration": 0.5
+},
+{
+"Time": 0.5,
+"Action": "Move",
+"TargetId": "chassis_base",
+"Value": [0, 0.15, 0],
+"Duration": 0.5
+}
+]
+}

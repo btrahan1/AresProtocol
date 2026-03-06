@@ -1,0 +1,219 @@
+{
+"Name": "MarsHumanTransport_Odyssey",
+"Type": "Procedural",
+"Parts": [
+{
+"Id": "main_hull",
+"ParentId": null,
+"Shape": "Capsule",
+"Position": [0, 3.0, 0],
+"Rotation": [90, 0, 0],
+"Scale": [4.0, 12.0, 4.0],
+"ColorHex": "#F5F5F5",
+"Material": "Metal",
+"Operation": "Union"
+},
+{
+"Id": "cockpit_viewport",
+"ParentId": null,
+"Shape": "Sphere",
+"Position": [0, 3.8, 5.2],
+"Rotation": [0, 0, 0],
+"Scale": [2.8, 1.2, 2.5],
+"ColorHex": "#1A237E",
+"Material": "Glass",
+"Operation": "Union"
+},
+{
+"Id": "upper_comms_array",
+"ParentId": null,
+"Shape": "Box",
+"Position": [0, 5.1, -2.0],
+"Rotation": [0, 0, 0],
+"Scale": [0.5, 0.8, 2.0],
+"ColorHex": "#CC0000",
+"Material": "Plastic",
+"Operation": "Union"
+},
+{
+"Id": "engine_primary",
+"ParentId": null,
+"Shape": "Cylinder",
+"Position": [0, 3.0, -6.2],
+"Rotation": [90, 0, 0],
+"Scale": [2.5, 1.5, 2.5],
+"ColorHex": "#333333",
+"Material": "Metal",
+"Operation": "Union"
+},
+{
+"Id": "engine_secondary_l",
+"ParentId": null,
+"Shape": "Cylinder",
+"Position": [2.2, 3.0, -5.8],
+"Rotation": [90, 0, 0],
+"Scale": [1.2, 1.2, 1.2],
+"ColorHex": "#444444",
+"Material": "Metal",
+"Operation": "Union"
+},
+{
+"Id": "engine_secondary_r",
+"ParentId": null,
+"Shape": "Cylinder",
+"Position": [-2.2, 3.0, -5.8],
+"Rotation": [90, 0, 0],
+"Scale": [1.2, 1.2, 1.2],
+"ColorHex": "#444444",
+"Material": "Metal",
+"Operation": "Union"
+},
+{
+"Id": "main_thruster_glow",
+"ParentId": null,
+"Shape": "Sphere",
+"Position": [0, 3.0, -7.0],
+"Rotation": [0, 0, 0],
+"Scale": [2.0, 2.0, 0.4],
+"ColorHex": "#FF5500",
+"Material": "Glow",
+"Operation": "Union"
+},
+{
+"Id": "stabilizer_fin_l",
+"ParentId": null,
+"Shape": "Box",
+"Position": [3.8, 3.0, -3.0],
+"Rotation": [0, 0, 25],
+"Scale": [4.0, 0.15, 3.0],
+"ColorHex": "#FFFFFF",
+"Material": "Metal",
+"Operation": "Union"
+},
+{
+"Id": "stabilizer_fin_r",
+"ParentId": null,
+"Shape": "Box",
+"Position": [-3.8, 3.0, -3.0],
+"Rotation": [0, 0, -25],
+"Scale": [4.0, 0.15, 3.0],
+"ColorHex": "#FFFFFF",
+"Material": "Metal",
+"Operation": "Union"
+},
+{
+"Id": "window_p1_l",
+"ParentId": null,
+"Shape": "Sphere",
+"Position": [1.95, 3.6, 2.5],
+"Rotation": [0, 0, 0],
+"Scale": [0.3, 0.3, 0.1],
+"ColorHex": "#88CCFF",
+"Material": "Glass",
+"Operation": "Union"
+},
+{
+"Id": "window_p2_l",
+"ParentId": null,
+"Shape": "Sphere",
+"Position": [1.95, 3.6, 1.0],
+"Rotation": [0, 0, 0],
+"Scale": [0.3, 0.3, 0.1],
+"ColorHex": "#88CCFF",
+"Material": "Glass",
+"Operation": "Union"
+},
+{
+"Id": "window_p3_l",
+"ParentId": null,
+"Shape": "Sphere",
+"Position": [1.95, 3.6, -0.5],
+"Rotation": [0, 0, 0],
+"Scale": [0.3, 0.3, 0.1],
+"ColorHex": "#88CCFF",
+"Material": "Glass",
+"Operation": "Union"
+},
+{
+"Id": "boarding_ramp",
+"ParentId": null,
+"Shape": "Box",
+"Position": [0, 1.2, 3.0],
+"Rotation": [0, 0, 0],
+"Scale": [1.8, 0.2, 2.5],
+"ColorHex": "#666666",
+"Material": "Metal",
+"Operation": "Union"
+},
+{
+"Id": "landing_gear_pad_f",
+"ParentId": null,
+"Shape": "Cylinder",
+"Position": [0, 0.1, 4.5],
+"Rotation": [0, 0, 0],
+"Scale": [1.0, 0.2, 1.0],
+"ColorHex": "#222222",
+"Material": "Rubber",
+"Operation": "Union"
+},
+{
+"Id": "landing_gear_pad_bl",
+"ParentId": null,
+"Shape": "Cylinder",
+"Position": [3.0, 0.1, -4.0],
+"Rotation": [0, 0, 0],
+"Scale": [1.2, 0.2, 1.2],
+"ColorHex": "#222222",
+"Material": "Rubber",
+"Operation": "Union"
+},
+{
+"Id": "landing_gear_pad_br",
+"ParentId": null,
+"Shape": "Cylinder",
+"Position": [-3.0, 0.1, -4.0],
+"Rotation": [0, 0, 0],
+"Scale": [1.2, 0.2, 1.2],
+"ColorHex": "#222222",
+"Material": "Rubber",
+"Operation": "Union"
+}
+],
+"Timeline": [
+{
+"Time": 0.0,
+"Action": "Color",
+"TargetId": "main_thruster_glow",
+"Value": [255, 85, 0],
+"Duration": 0.5
+},
+{
+"Time": 0.5,
+"Action": "Scale",
+"TargetId": "main_thruster_glow",
+"Value": [2.5, 2.5, 0.6],
+"Duration": 0.2
+},
+{
+"Time": 1.0,
+"Action": "Move",
+"TargetId": "boarding_ramp",
+"Value": [0, 2.5, 3.0],
+"Duration": 1.5
+},
+{
+"Time": 1.0,
+"Action": "Rotate",
+"TargetId": "boarding_ramp",
+"Value": [90, 0, 0],
+"Duration": 1.5
+},
+{
+"Time": 2.5,
+"Action": "Move",
+"TargetId": "main_hull",
+"Value": [0, 50.0, 0],
+"Duration": 10.0
+}
+]
+}

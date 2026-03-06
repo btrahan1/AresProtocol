@@ -1,0 +1,157 @@
+{
+"Name": "MarsSolarArray_Helios",
+"Type": "Procedural",
+"Parts": [
+{
+"Id": "solar_foundation",
+"ParentId": null,
+"Shape": "Box",
+"Position": [0, 0.1, 0],
+"Rotation": [0, 0, 0],
+"Scale": [3.0, 0.2, 3.0],
+"ColorHex": "#444444",
+"Material": "Metal",
+"Operation": "Union"
+},
+{
+"Id": "main_support_pillar",
+"ParentId": null,
+"Shape": "Cylinder",
+"Position": [0, 1.5, 0],
+"Rotation": [0, 0, 0],
+"Scale": [0.4, 3.0, 0.4],
+"ColorHex": "#CCCCCC",
+"Material": "Metal",
+"Operation": "Union"
+},
+{
+"Id": "rotation_servo_hub",
+"ParentId": null,
+"Shape": "Cylinder",
+"Position": [0, 3.0, 0],
+"Rotation": [90, 0, 0],
+"Scale": [0.6, 0.8, 0.6],
+"ColorHex": "#999999",
+"Material": "Metal",
+"Operation": "Union"
+},
+{
+"Id": "panel_crossbar",
+"ParentId": "rotation_servo_hub",
+"Shape": "Cylinder",
+"Position": [0, 0, 0],
+"Rotation": [0, 0, 90],
+"Scale": [0.2, 8.0, 0.2],
+"ColorHex": "#333333",
+"Material": "Metal",
+"Operation": "Union"
+},
+{
+"Id": "panel_wing_left",
+"ParentId": "panel_crossbar",
+"Shape": "Box",
+"Position": [0, 2.0, 0],
+"Rotation": [0, 0, 0],
+"Scale": [0.1, 3.5, 5.0],
+"ColorHex": "#1A237E",
+"Material": "Glass",
+"Operation": "Union"
+},
+{
+"Id": "panel_wing_right",
+"ParentId": "panel_crossbar",
+"Shape": "Box",
+"Position": [0, -2.0, 0],
+"Rotation": [0, 0, 0],
+"Scale": [0.1, 3.5, 5.0],
+"ColorHex": "#1A237E",
+"Material": "Glass",
+"Operation": "Union"
+},
+{
+"Id": "grid_lines_l",
+"ParentId": "panel_wing_left",
+"Shape": "Box",
+"Position": [0.06, 0, 0],
+"Rotation": [0, 0, 0],
+"Scale": [0.01, 3.6, 5.1],
+"ColorHex": "#FFFFFF",
+"Material": "Plastic",
+"Operation": "Union"
+},
+{
+"Id": "grid_lines_r",
+"ParentId": "panel_wing_right",
+"Shape": "Box",
+"Position": [0.06, 0, 0],
+"Rotation": [0, 0, 0],
+"Scale": [0.01, 3.6, 5.1],
+"ColorHex": "#FFFFFF",
+"Material": "Plastic",
+"Operation": "Union"
+},
+{
+"Id": "power_converter_box",
+"ParentId": null,
+"Shape": "Box",
+"Position": [0.8, 0.4, 0.8],
+"Rotation": [0, 45, 0],
+"Scale": [0.8, 0.6, 0.8],
+"ColorHex": "#E0E0E0",
+"Material": "Metal",
+"Operation": "Union"
+},
+{
+"Id": "charge_indicator",
+"ParentId": "power_converter_box",
+"Shape": "Sphere",
+"Position": [0.41, 0.1, 0],
+"Rotation": [0, 0, 0],
+"Scale": [0.1, 0.1, 0.1],
+"ColorHex": "#00FF00",
+"Material": "Glow",
+"Operation": "Union"
+},
+{
+"Id": "conduit_pipe",
+"ParentId": null,
+"Shape": "Capsule",
+"Position": [0, 0.2, 0.5],
+"Rotation": [90, 0, 0],
+"Scale": [0.15, 1.5, 0.15],
+"ColorHex": "#222222",
+"Material": "Rubber",
+"Operation": "Union"
+}
+],
+"Timeline": [
+{
+"Time": 0.0,
+"Action": "Rotate",
+"TargetId": "rotation_servo_hub",
+"Value": [45, 0, 0],
+"Duration": 5.0
+},
+{
+"Time": 5.0,
+"Action": "Rotate",
+"TargetId": "rotation_servo_hub",
+"Value": [135, 0, 0],
+"Duration": 10.0
+},
+{
+"Time": 0.0,
+"Action": "Color",
+"TargetId": "charge_indicator",
+"Value": [0, 255, 0],
+"Duration": 1.0
+},
+{
+"Time": 1.0,
+"Action": "Color",
+"TargetId": "charge_indicator",
+"Value": [100, 255, 100],
+"Duration": 1.0
+}
+]
+}
