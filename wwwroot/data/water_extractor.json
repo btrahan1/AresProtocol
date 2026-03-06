@@ -1,0 +1,178 @@
+{
+"Name": "MarsWaterExtractor_Hydros",
+"Type": "Procedural",
+"Parts": [
+{
+"Id": "extractor_base",
+"ParentId": null,
+"Shape": "Box",
+"Position": [0, 0.1, 0],
+"Rotation": [0, 0, 0],
+"Scale": [5.0, 0.2, 5.0],
+"ColorHex": "#333333",
+"Material": "Metal",
+"Operation": "Union"
+},
+{
+"Id": "main_derrick_frame",
+"ParentId": null,
+"Shape": "Box",
+"Position": [0, 2.5, 0],
+"Rotation": [0, 0, 0],
+"Scale": [2.0, 5.0, 2.0],
+"ColorHex": "#555555",
+"Material": "Metal",
+"Operation": "Union"
+},
+{
+"Id": "drill_piston",
+"ParentId": "main_derrick_frame",
+"Shape": "Cylinder",
+"Position": [0, 0, 0],
+"Rotation": [0, 0, 0],
+"Scale": [0.6, 4.0, 0.6],
+"ColorHex": "#AAAAAA",
+"Material": "Metal",
+"Operation": "Union"
+},
+{
+"Id": "drill_bit_head",
+"ParentId": "drill_piston",
+"Shape": "Cone",
+"Position": [0, -2.1, 0],
+"Rotation": [180, 0, 0],
+"Scale": [0.8, 1.2, 0.8],
+"ColorHex": "#222222",
+"Material": "Metal",
+"Operation": "Union"
+},
+{
+"Id": "ice_melting_shroud",
+"ParentId": null,
+"Shape": "Cylinder",
+"Position": [0, 0.4, 0],
+"Rotation": [0, 0, 0],
+"Scale": [1.5, 0.6, 1.5],
+"ColorHex": "#FF8800",
+"Material": "Metal",
+"Operation": "Union"
+},
+{
+"Id": "filtration_unit",
+"ParentId": null,
+"Shape": "Box",
+"Position": [1.8, 1.0, 0],
+"Rotation": [0, 0, 0],
+"Scale": [1.5, 2.0, 2.5],
+"ColorHex": "#CCCCCC",
+"Material": "Metal",
+"Operation": "Union"
+},
+{
+"Id": "storage_tank",
+"ParentId": null,
+"Shape": "Cylinder",
+"Position": [-1.8, 1.5, 0],
+"Rotation": [0, 0, 0],
+"Scale": [1.4, 3.0, 1.4],
+"ColorHex": "#2244FF",
+"Material": "Glass",
+"Operation": "Union"
+},
+{
+"Id": "transfer_pipe_top",
+"ParentId": null,
+"Shape": "Cylinder",
+"Position": [0, 4.5, 0],
+"Rotation": [0, 0, 90],
+"Scale": [0.3, 4.0, 0.3],
+"ColorHex": "#444444",
+"Material": "Rubber",
+"Operation": "Union"
+},
+{
+"Id": "steam_vent",
+"ParentId": "filtration_unit",
+"Shape": "Cylinder",
+"Position": [0, 1.1, 0.8],
+"Rotation": [0, 0, 0],
+"Scale": [0.4, 0.6, 0.4],
+"ColorHex": "#999999",
+"Material": "Metal",
+"Operation": "Union"
+},
+{
+"Id": "liquid_level_glow",
+"ParentId": "storage_tank",
+"Shape": "Box",
+"Position": [0, -0.5, 0],
+"Rotation": [0, 0, 0],
+"Scale": [1.3, 0.1, 1.3],
+"ColorHex": "#00FFFF",
+"Material": "Glow",
+"Operation": "Union"
+},
+{
+"Id": "warning_strobe",
+"ParentId": null,
+"Shape": "Sphere",
+"Position": [0, 5.1, 0],
+"Rotation": [0, 0, 0],
+"Scale": [0.3, 0.3, 0.3],
+"ColorHex": "#FF0000",
+"Material": "Glow",
+"Operation": "Union"
+}
+],
+"Timeline": [
+{
+"Time": 0.0,
+"Action": "Rotate",
+"TargetId": "drill_piston",
+"Value": [0, 360, 0],
+"Duration": 1.0
+},
+{
+"Time": 1.0,
+"Action": "Rotate",
+"TargetId": "drill_piston",
+"Value": [0, 720, 0],
+"Duration": 1.0
+},
+{
+"Time": 0.0,
+"Action": "Move",
+"TargetId": "drill_piston",
+"Value": [0, -1.0, 0],
+"Duration": 4.0
+},
+{
+"Time": 4.0,
+"Action": "Move",
+"TargetId": "drill_piston",
+"Value": [0, 0, 0],
+"Duration": 2.0
+},
+{
+"Time": 0.0,
+"Action": "Scale",
+"TargetId": "liquid_level_glow",
+"Value": [1.3, 1.5, 1.3],
+"Duration": 10.0
+},
+{
+"Time": 0.0,
+"Action": "Color",
+"TargetId": "warning_strobe",
+"Value": [255, 0, 0],
+"Duration": 0.5
+},
+{
+"Time": 0.5,
+"Action": "Color",
+"TargetId": "warning_strobe",
+"Value": [50, 0, 0],
+"Duration": 0.5
+}
+]
+}

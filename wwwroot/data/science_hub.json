@@ -1,0 +1,193 @@
+{
+"Name": "MarsScienceCenter_Zenith",
+"Type": "Procedural",
+"Parts": [
+{
+"Id": "research_foundation",
+"ParentId": null,
+"Shape": "Box",
+"Position": [0, 0.1, 0],
+"Rotation": [0, 0, 0],
+"Scale": [14.0, 0.2, 14.0],
+"ColorHex": "#333333",
+"Material": "Metal",
+"Operation": "Union"
+},
+{
+"Id": "central_core_hub",
+"ParentId": null,
+"Shape": "Cylinder",
+"Position": [0, 1.6, 0],
+"Rotation": [0, 0, 0],
+"Scale": [5.0, 3.0, 5.0],
+"ColorHex": "#F0F0F0",
+"Material": "Plastic",
+"Operation": "Union"
+},
+{
+"Id": "observation_dome",
+"ParentId": null,
+"Shape": "Sphere",
+"Position": [0, 3.1, 0],
+"Rotation": [0, 0, 0],
+"Scale": [5.0, 3.5, 5.0],
+"ColorHex": "#00E5FF",
+"Material": "Glass",
+"Operation": "Union"
+},
+{
+"Id": "lab_wing_alpha",
+"ParentId": null,
+"Shape": "Box",
+"Position": [4.5, 1.1, 0],
+"Rotation": [0, 0, 0],
+"Scale": [4.0, 2.0, 3.5],
+"ColorHex": "#FFFFFF",
+"Material": "Metal",
+"Operation": "Union"
+},
+{
+"Id": "lab_wing_beta",
+"ParentId": null,
+"Shape": "Box",
+"Position": [-4.5, 1.1, 0],
+"Rotation": [0, 0, 0],
+"Scale": [4.0, 2.0, 3.5],
+"ColorHex": "#FFFFFF",
+"Material": "Metal",
+"Operation": "Union"
+},
+{
+"Id": "data_uplink_tower",
+"ParentId": null,
+"Shape": "Cylinder",
+"Position": [0, 5.0, 0],
+"Rotation": [0, 0, 0],
+"Scale": [0.3, 4.0, 0.3],
+"ColorHex": "#AAAAAA",
+"Material": "Metal",
+"Operation": "Union"
+},
+{
+"Id": "science_sensor_dish",
+"ParentId": null,
+"Shape": "Cone",
+"Position": [0, 7.0, 0],
+"Rotation": [160, 0, 0],
+"Scale": [1.5, 0.5, 1.5],
+"ColorHex": "#FFFFFF",
+"Material": "Metal",
+"Operation": "Union"
+},
+{
+"Id": "spectrometer_unit",
+"ParentId": null,
+"Shape": "Box",
+"Position": [4.5, 2.5, 0.5],
+"Rotation": [0, 0, 0],
+"Scale": [0.8, 0.8, 0.8],
+"ColorHex": "#1A1A1A",
+"Material": "Plastic",
+"Operation": "Union"
+},
+{
+"Id": "scanning_beam",
+"ParentId": "spectrometer_unit",
+"Shape": "Cylinder",
+"Position": [0, 0, 1.5],
+"Rotation": [90, 0, 0],
+"Scale": [0.05, 3.0, 0.05],
+"ColorHex": "#FF0000",
+"Material": "Glow",
+"Operation": "Union"
+},
+{
+"Id": "energy_conduit_l",
+"ParentId": null,
+"Shape": "Torus",
+"Position": [0, 1.0, 0],
+"Rotation": [0, 0, 0],
+"Scale": [5.5, 0.1, 5.5],
+"ColorHex": "#00AAFF",
+"Material": "Glow",
+"Operation": "Union"
+},
+{
+"Id": "server_stack_1",
+"ParentId": null,
+"Shape": "Box",
+"Position": [-4.5, 1.0, 3.5],
+"Rotation": [0, 45, 0],
+"Scale": [1.0, 1.8, 1.0],
+"ColorHex": "#111111",
+"Material": "Metal",
+"Operation": "Union"
+},
+{
+"Id": "server_node_glow",
+"ParentId": "server_stack_1",
+"Shape": "Sphere",
+"Position": [0, 0.5, 0.51],
+"Rotation": [0, 0, 0],
+"Scale": [0.2, 0.2, 0.1],
+"ColorHex": "#00FF00",
+"Material": "Glow",
+"Operation": "Union"
+},
+{
+"Id": "connector_hall",
+"ParentId": null,
+"Shape": "Box",
+"Position": [0, 1.0, -4.5],
+"Rotation": [0, 0, 0],
+"Scale": [1.5, 1.8, 4.0],
+"ColorHex": "#CCCCCC",
+"Material": "Metal",
+"Operation": "Union"
+}
+],
+"Timeline": [
+{
+"Time": 0.0,
+"Action": "Rotate",
+"TargetId": "science_sensor_dish",
+"Value": [160, 360, 0],
+"Duration": 8.0
+},
+{
+"Time": 0.0,
+"Action": "Scale",
+"TargetId": "scanning_beam",
+"Value": [0.1, 0.1, 0.1],
+"Duration": 0.5
+},
+{
+"Time": 0.5,
+"Action": "Scale",
+"TargetId": "scanning_beam",
+"Value": [0.05, 3.0, 0.05],
+"Duration": 0.5
+},
+{
+"Time": 0.0,
+"Action": "Color",
+"TargetId": "server_node_glow",
+"Value": [0, 255, 0],
+"Duration": 0.2
+},
+{
+"Time": 0.2,
+"Action": "Color",
+"TargetId": "server_node_glow",
+"Value": [0, 50, 0],
+"Duration": 0.2
+},
+{
+"Time": 0.0,
+"Action": "Rotate",
+"TargetId": "energy_conduit_l",
+"Value": [0, 0, 360],
+"Duration": 4.0
+}
+]
+}

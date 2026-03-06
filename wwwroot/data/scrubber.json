@@ -1,0 +1,172 @@
+{
+"Name": "AtmosphericScrubber_V3",
+"Type": "Procedural",
+"Parts": [
+{
+"Id": "scrubber_base",
+"ParentId": null,
+"Shape": "Box",
+"Position": [0, 0.1, 0],
+"Rotation": [0, 0, 0],
+"Scale": [4.0, 0.2, 4.0],
+"ColorHex": "#2B2B2B",
+"Material": "Metal",
+"Operation": "Union"
+},
+{
+"Id": "main_processing_unit",
+"ParentId": null,
+"Shape": "Cylinder",
+"Position": [0, 1.6, 0],
+"Rotation": [0, 0, 0],
+"Scale": [2.5, 3.0, 2.5],
+"ColorHex": "#CCCCCC",
+"Material": "Metal",
+"Operation": "Union"
+},
+{
+"Id": "co2_filter_stack_l",
+"ParentId": null,
+"Shape": "Box",
+"Position": [1.4, 1.5, 0],
+"Rotation": [0, 0, 0],
+"Scale": [1.0, 2.0, 1.5],
+"ColorHex": "#CC5500",
+"Material": "Plastic",
+"Operation": "Union"
+},
+{
+"Id": "co2_filter_stack_r",
+"ParentId": null,
+"Shape": "Box",
+"Position": [-1.4, 1.5, 0],
+"Rotation": [0, 0, 0],
+"Scale": [1.0, 2.0, 1.5],
+"ColorHex": "#CC5500",
+"Material": "Plastic",
+"Operation": "Union"
+},
+{
+"Id": "fan_housing_top",
+"ParentId": null,
+"Shape": "Cylinder",
+"Position": [0, 3.3, 0],
+"Rotation": [0, 0, 0],
+"Scale": [2.8, 0.4, 2.8],
+"ColorHex": "#444444",
+"Material": "Metal",
+"Operation": "Union"
+},
+{
+"Id": "intake_fan_hub",
+"ParentId": "fan_housing_top",
+"Shape": "Cylinder",
+"Position": [0, 0.1, 0],
+"Rotation": [0, 0, 0],
+"Scale": [0.4, 0.1, 0.4],
+"ColorHex": "#111111",
+"Material": "Metal",
+"Operation": "Union"
+},
+{
+"Id": "fan_blade_1",
+"ParentId": "intake_fan_hub",
+"Shape": "Box",
+"Position": [0, 0, 0.8],
+"Rotation": [0, 0, 15],
+"Scale": [0.1, 0.05, 1.6],
+"ColorHex": "#111111",
+"Material": "Metal",
+"Operation": "Union"
+},
+{
+"Id": "fan_blade_2",
+"ParentId": "intake_fan_hub",
+"Shape": "Box",
+"Position": [0.8, 0, 0],
+"Rotation": [15, 0, 0],
+"Scale": [1.6, 0.05, 0.1],
+"ColorHex": "#111111",
+"Material": "Metal",
+"Operation": "Union"
+},
+{
+"Id": "output_conduit",
+"ParentId": null,
+"Shape": "Capsule",
+"Position": [0, 0.8, -1.8],
+"Rotation": [90, 0, 0],
+"Scale": [0.4, 1.2, 0.4],
+"ColorHex": "#0099FF",
+"Material": "Rubber",
+"Operation": "Union"
+},
+{
+"Id": "status_monitor",
+"ParentId": null,
+"Shape": "Box",
+"Position": [0, 2.0, 1.3],
+"Rotation": [-20, 0, 0],
+"Scale": [0.8, 0.6, 0.1],
+"ColorHex": "#1A1A1A",
+"Material": "Plastic",
+"Operation": "Union"
+},
+{
+"Id": "o2_level_glow",
+"ParentId": "status_monitor",
+"Shape": "Sphere",
+"Position": [0, 0, 0.06],
+"Rotation": [0, 0, 0],
+"Scale": [0.4, 0.2, 0.1],
+"ColorHex": "#00FFCC",
+"Material": "Glow",
+"Operation": "Union"
+},
+{
+"Id": "strut_fl",
+"ParentId": null,
+"Shape": "Cylinder",
+"Position": [1.8, 1.5, 1.8],
+"Rotation": [0, 0, 0],
+"Scale": [0.15, 3.0, 0.15],
+"ColorHex": "#666666",
+"Material": "Metal",
+"Operation": "Union"
+},
+{
+"Id": "strut_fr",
+"ParentId": null,
+"Shape": "Cylinder",
+"Position": [-1.8, 1.5, 1.8],
+"Rotation": [0, 0, 0],
+"Scale": [0.15, 3.0, 0.15],
+"ColorHex": "#666666",
+"Material": "Metal",
+"Operation": "Union"
+}
+],
+"Timeline": [
+{
+"Time": 0.0,
+"Action": "Rotate",
+"TargetId": "intake_fan_hub",
+"Value": [0, 360, 0],
+"Duration": 2.0
+},
+{
+"Time": 0.0,
+"Action": "Color",
+"TargetId": "o2_level_glow",
+"Value": [0, 255, 204],
+"Duration": 1.0
+},
+{
+"Time": 1.0,
+"Action": "Color",
+"TargetId": "o2_level_glow",
+"Value": [0, 150, 120],
+"Duration": 1.0
+}
+]
+}

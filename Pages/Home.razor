@@ -1,0 +1,426 @@
+﻿@page "/"
+@inject IJSRuntime JSRuntime
+@implements IDisposable
+
+<PageTitle>Ares Protocol - Colony Command</PageTitle>
+
+<div class="game-container">
+    <canvas id="renderCanvas"></canvas>
+    
+    <div class="ui-overlay">
+        <div class="header-section">
+            <h1 class="colony-title">ARES PROTOCOL</h1>
+            <p class="colony-subtitle">Sector 4 - Alpha Colony Hub</p>
+        </div>
+
+        <div class="colony-stats">
+            <div class="stat-item health">
+                <span class="label">HQ INTEGRITY:</span>
+                <span class="value">@currentHealth %</span>
+            </div>
+            <div class="stat-item">
+                <span class="label">POWER:</span>
+                <span class="value">@currentPower / @currentPowerMax kW</span>
+            </div>
+            <div class="stat-item">
+                <span class="label">RESOURCES:</span>
+                <span class="value">@currentResources k</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item oxygen">
+                <span class="label">OXYGEN:</span>
+                <span class="value">@currentO2 L</span>
+            </div>
+            <div class="stat-item water">
+                <span class="label">WATER:</span>
+                <span class="value">@currentWater L</span>
+            </div>
+            <div class="stat-item food">
+                <span class="label">FOOD:</span>
+                <span class="value">@currentFood KG</span>
+            </div>
+            <div class="stat-item population">
+                <span class="label">SETTLERS:</span>
+                <span class="value">@((int)currentPop) / @maxPop / 1000</span>
+            </div>
+            
+            @if (currentResearchLevel > 0)
+            {
+                <div class="stat-divider"></div>
+                <div class="stat-item research">
+                    <span class="label">RESEARCH LEVEL:</span>
+                    <span class="value">@currentResearchLevel (@(currentResearchLevel * 10)% BOOST)</span>
+                </div>
+                @if (currentResearchLevel < 10)
+                {
+                    <button class="btn-command upgrade" @onclick="UpgradeResearch">UPGRADE TECH (COST: @((currentResearchLevel + 1) * 1)k)</button>
+                }
+            }
+            
+            @if (maxPop - currentPop >= 100)
+            {
+                <div class="stat-divider"></div>
+                <button class="btn-command pulse" @onclick="CallTransport">AUTHORIZE ODYSSEY LANDING</button>
+            }
+
+            @if (currentPop >= 1000)
+            {
+                <div class="mission-success">MISSION ACCOMPLISHED: MARS COLONIZED</div>
+            }
+        </div>
+
+        <div class="build-menu">
+            @if (isBaseEstablished)
+            {
+                <h3 class="menu-title">COLONY EXPANSION</h3>
+                <div class="menu-grid">
+                    <button class="btn-build" @onclick='() => StartBuild("SOLAR_ARRAY")' title="Helios Solar Array: +25kW">
+                        <span class="name">HELIOS SOLAR</span>
+                        <span class="cost">500k</span>
+                    </button>
+                    <button class="btn-build" @onclick='() => StartBuild("ROVER_BAY")' title="Garage Rover Bay: +1 Mark V Rover">
+                        <span class="name">GARAGE ROVER</span>
+                        <span class="cost">750k</span>
+                    </button>
+                    <button class="btn-build" @onclick='() => StartBuild("SENTINEL_TURRET")' title="Sentinel Turret: Automated Defense">
+                        <span class="name">SENTINEL TURRET</span>
+                        <span class="cost">1000k</span>
+                    </button>
+                    <button class="btn-build" @onclick='() => StartBuild("ATMOSPHERIC_SCRUBBER")' title="Atmospheric Scrubber: +Oxygen">
+                        <span class="name">SCRUBBER</span>
+                        <span class="cost">1200k</span>
+                    </button>
+                    <button class="btn-build" @onclick='() => StartBuild("BIODOME")' title="BioDome Greenhouse: +Food (KG)">
+                        <span class="name">BIODOME</span>
+                        <span class="cost">1500k</span>
+                    </button>
+                    <button class="btn-build" @onclick='() => StartBuild("HYDROS_EXTRACTOR")' title="Hydros Water Extractor: +Water">
+                        <span class="name">EXTRACTOR</span>
+                        <span class="cost">1500k</span>
+                    </button>
+                    <button class="btn-build" @onclick='() => StartBuild("VANGUARD_HABITAT")' title="Vanguard Habitat: +10 Population">
+                        <span class="name">HABITAT</span>
+                        <span class="cost">2000k</span>
+                    </button>
+                    <button class="btn-build" @onclick='() => StartBuild("SCIENCE_HUB")' title="Zenith Science Hub: Tech Upgrades">
+                        <span class="name">SCIENCE HUB</span>
+                        <span class="cost">4000k</span>
+                    </button>
+                    <button class="btn-build danger" @onclick="CancelBuild">
+                        <span class="name">CANCEL</span>
+                        <span class="cost">---</span>
+                    </button>
+                </div>
+            }
+        </div>
+
+        <div class="command-controls">
+            @if (!isBaseEstablished)
+            {
+                <button class="btn-command" @onclick="EstablishCommandCenter">ESTABLISH COMMAND CENTER</button>
+            }
+            else
+            {
+                <div class="status-msg">COMMAND CENTER ACTIVE</div>
+            }
+        </div>
+    </div>
+</div>
+
+<style>
+    .game-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: #000;
+        overflow: hidden;
+    }
+
+    #renderCanvas {
+        width: 100%;
+        height: 100%;
+        outline: none;
+    }
+
+    .ui-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        padding: 40px;
+        pointer-events: none;
+        color: #ff8844;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .colony-title {
+        font-size: 3rem;
+        margin: 0;
+        font-weight: 900;
+        letter-spacing: 5px;
+        text-shadow: 0 0 10px rgba(255, 136, 68, 0.5);
+    }
+
+    .colony-subtitle {
+        font-size: 1rem;
+        opacity: 0.8;
+        letter-spacing: 2px;
+    }
+
+    .colony-stats {
+        position: absolute;
+        top: 40px;
+        right: 40px;
+        background: rgba(40, 20, 10, 0.6);
+        padding: 20px;
+        border-right: 4px solid #ff8844;
+        backdrop-filter: blur(5px);
+    }
+
+    .stat-item.health {
+        border-right: 4px solid #ff3333;
+        color: #ff5555;
+        margin-bottom: 20px;
+    }
+
+    .stat-item {
+        margin-bottom: 10px;
+        display: flex;
+        justify-content: space-between;
+        gap: 30px;
+        font-size: 1.1rem;
+        border-bottom: 1px solid rgba(255, 136, 68, 0.2);
+        padding-bottom: 5px;
+    }
+
+    .stat-divider {
+        height: 2px;
+        background: rgba(0, 255, 255, 0.2);
+        margin: 15px 0;
+    }
+
+    .stat-item.oxygen { color: #00ffff; }
+    .stat-item.water { color: #4488ff; }
+    .stat-item.population { color: #ffffff; }
+    .stat-item.research { color: #ffcc00; }
+
+    .stat-item .label {
+        opacity: 0.7;
+        font-weight: 300;
+    }
+
+    .stat-item .value {
+        font-weight: 700;
+    }
+
+    .build-menu {
+        position: absolute;
+        bottom: 150px;
+        left: 40px;
+        background: rgba(40, 20, 10, 0.7);
+        padding: 20px;
+        border-left: 4px solid #ff8844;
+        backdrop-filter: blur(8px);
+        pointer-events: auto;
+    }
+
+    .menu-title {
+        font-size: 0.9rem;
+        letter-spacing: 3px;
+        margin: 0 0 15px 0;
+        opacity: 0.9;
+    }
+
+    .menu-grid {
+        display: flex;
+        gap: 15px;
+    }
+
+    .btn-build {
+        background: rgba(255, 136, 68, 0.1);
+        border: 1px solid rgba(255, 136, 68, 0.5);
+        color: #ff8844;
+        padding: 10px 20px;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        transition: all 0.2s;
+        min-width: 120px;
+    }
+
+    .btn-build:hover {
+        background: rgba(255, 136, 68, 0.3);
+        border-color: #ff8844;
+        transform: translateY(-2px);
+    }
+
+    .btn-build .name {
+        font-size: 0.8rem;
+        font-weight: bold;
+    }
+
+    .btn-build .cost {
+        font-size: 0.7rem;
+        opacity: 0.6;
+    }
+
+    .btn-command {
+        background: rgba(255, 136, 68, 0.2);
+        border: 2px solid #ff8844;
+        color: #ff8844;
+        padding: 15px 30px;
+        font-weight: bold;
+        cursor: pointer;
+        pointer-events: auto;
+        transition: all 0.3s;
+    }
+
+    .mission-success {
+        margin-top: 20px;
+        padding: 15px;
+        background: rgba(0, 255, 0, 0.3);
+        border: 2px solid #00ff00;
+        color: #00ff00;
+        text-align: center;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        animation: pulse-glow 1s infinite alternate;
+    }
+
+    .btn-command.pulse {
+        animation: pulse-glow 2s infinite;
+        background: rgba(0, 255, 0, 0.2);
+        border-color: #00ff00;
+        color: #00ff00;
+        margin-top: 20px;
+        width: 100%;
+    }
+
+    @@keyframes pulse-glow {
+        0% { box-shadow: 0 0 5px rgba(0, 255, 0, 0.2); }
+        50% { box-shadow: 0 0 20px rgba(0, 255, 0, 0.6); }
+        100% { box-shadow: 0 0 5px rgba(0, 255, 0, 0.2); }
+    }
+
+    .btn-command:hover {
+        background: rgba(255, 136, 68, 0.4);
+        box-shadow: 0 0 15px rgba(255, 136, 68, 0.5);
+    }
+
+    .btn-command.upgrade {
+        background: rgba(255, 204, 0, 0.1);
+        border: 1px solid rgba(255, 204, 0, 0.5);
+        color: #ffcc00;
+        margin-top: 10px;
+        font-size: 0.8rem;
+        width: 100%;
+        padding: 8px;
+    }
+
+    .btn-command.upgrade:hover {
+        background: rgba(255, 204, 0, 0.2);
+        box-shadow: 0 0 10px rgba(255, 204, 0, 0.3);
+    }
+
+    .status-msg {
+        color: #00ff00;
+        font-weight: bold;
+        letter-spacing: 2px;
+        text-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+    }
+</style>
+
+@code {
+    private bool isBaseEstablished = false;
+    private int currentResources = 5000;
+    private int currentPower = 100;
+    private int currentPowerMax = 100;
+    private double currentHealth = 100;
+    private int currentO2 = 500;
+    private int currentWater = 500;
+    private int currentFood = 500;
+    private double currentPop = 0;
+    private int maxPop = 0;
+    private int currentResearchLevel = 0;
+    private System.Threading.Timer? resourceTimer;
+    private string lastError = "";
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            await JSRuntime.InvokeVoidAsync("AresProtocol.init", "renderCanvas");
+            
+            // Start polling for resources, power, and health
+            resourceTimer = new System.Threading.Timer(async _ => 
+            {
+                if (isBaseEstablished)
+                {
+                    try 
+                    {
+                        currentResources = await JSRuntime.InvokeAsync<int>("AresProtocol.getResources");
+                        currentPower = await JSRuntime.InvokeAsync<int>("AresProtocol.getPower");
+                        currentPowerMax = await JSRuntime.InvokeAsync<int>("AresProtocol.getPowerMax");
+                        currentHealth = await JSRuntime.InvokeAsync<double>("AresProtocol.getBaseHealth");
+                        currentO2 = await JSRuntime.InvokeAsync<int>("AresProtocol.getColonyO2");
+                        currentWater = await JSRuntime.InvokeAsync<int>("AresProtocol.getColonyWater");
+                        currentFood = await JSRuntime.InvokeAsync<int>("AresProtocol.getColonyFood");
+                        currentPop = await JSRuntime.InvokeAsync<double>("AresProtocol.getPopCurrent");
+                        maxPop = await JSRuntime.InvokeAsync<int>("AresProtocol.getPopCapacity");
+                        currentResearchLevel = await JSRuntime.InvokeAsync<int>("AresProtocol.getResearchLevel");
+                        await InvokeAsync(StateHasChanged);
+                    }
+                    catch (Exception ex)
+                    {
+                        lastError = ex.Message;
+                        Console.WriteLine($"Polling Error: {ex.Message}");
+                    }
+                }
+            }, null, 1000, 1000);
+        }
+    }
+
+    private async Task CallTransport()
+    {
+        await JSRuntime.InvokeVoidAsync("AresProtocol.callTransport");
+        StateHasChanged();
+    }
+
+    private async Task UpgradeResearch()
+    {
+        await JSRuntime.InvokeVoidAsync("AresProtocol.upgradeResearch");
+        StateHasChanged();
+    }
+
+    private async Task StartBuild(string type)
+    {
+        await JSRuntime.InvokeVoidAsync("window.ExpansionManager.startPlacing", type);
+        StateHasChanged();
+    }
+
+    private async Task CancelBuild()
+    {
+        await JSRuntime.InvokeVoidAsync("window.ExpansionManager.cancelPlacing");
+        StateHasChanged();
+    }
+
+    private async Task EstablishCommandCenter()
+    {
+        isBaseEstablished = await JSRuntime.InvokeAsync<bool>("AresProtocol.establishCommandCenter");
+        StateHasChanged();
+    }
+
+
+    public void Dispose()
+    {
+        resourceTimer?.Dispose();
+    }
+}

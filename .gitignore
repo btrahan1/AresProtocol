@@ -1,0 +1,28 @@
+
+# Visual Studio
+.vs/
+[Bb]in/
+[Oo]bj/
+*.user
+*.userosscache
+*.sln.docuser
+
+# Visual Studio Code
+.vscode/
+
+# Build and Release
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+build/
+
+# Blazor WASM specific
+wwwroot/_framework/
+wwwroot/decode.js
+wwwroot/dotnet.*.js
+wwwroot/blazor.*.js
+
+# OS generated files
+.DS_Store
+Thumbs.db

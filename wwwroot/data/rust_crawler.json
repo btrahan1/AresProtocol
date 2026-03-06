@@ -1,0 +1,207 @@
+{
+"Name": "MarsRustCrawler_Worm",
+"Type": "Procedural",
+"Parts": [
+{
+"Id": "crawler_head",
+"ParentId": null,
+"Shape": "Sphere",
+"Position": [0, 0.8, 3.5],
+"Rotation": [0, 0, 0],
+"Scale": [1.4, 1.4, 1.6],
+"ColorHex": "#8B0000",
+"Material": "Metal",
+"Operation": "Union"
+},
+{
+"Id": "eye_l",
+"ParentId": "crawler_head",
+"Shape": "Sphere",
+"Position": [0.5, 0.4, 0.6],
+"Rotation": [0, 0, 0],
+"Scale": [0.2, 0.2, 0.1],
+"ColorHex": "#FFFF00",
+"Material": "Glow",
+"Operation": "Union"
+},
+{
+"Id": "eye_r",
+"ParentId": "crawler_head",
+"Shape": "Sphere",
+"Position": [-0.5, 0.4, 0.6],
+"Rotation": [0, 0, 0],
+"Scale": [0.2, 0.2, 0.1],
+"ColorHex": "#FFFF00",
+"Material": "Glow",
+"Operation": "Union"
+},
+{
+"Id": "mandible_l",
+"ParentId": "crawler_head",
+"Shape": "Cone",
+"Position": [0.6, -0.2, 0.8],
+"Rotation": [90, -30, 0],
+"Scale": [0.3, 1.2, 0.3],
+"ColorHex": "#333333",
+"Material": "Metal",
+"Operation": "Union"
+},
+{
+"Id": "mandible_r",
+"ParentId": "crawler_head",
+"Shape": "Cone",
+"Position": [-0.6, -0.2, 0.8],
+"Rotation": [90, 30, 0],
+"Scale": [0.3, 1.2, 0.3],
+"ColorHex": "#333333",
+"Material": "Metal",
+"Operation": "Union"
+},
+{
+"Id": "seg_1",
+"ParentId": null,
+"Shape": "Sphere",
+"Position": [0, 0.7, 2.2],
+"Rotation": [0, 0, 0],
+"Scale": [1.3, 1.3, 1.4],
+"ColorHex": "#A0522D",
+"Material": "Metal",
+"Operation": "Union"
+},
+{
+"Id": "seg_2",
+"ParentId": null,
+"Shape": "Sphere",
+"Position": [0, 0.6, 1.0],
+"Rotation": [0, 0, 0],
+"Scale": [1.2, 1.2, 1.3],
+"ColorHex": "#8B4513",
+"Material": "Metal",
+"Operation": "Union"
+},
+{
+"Id": "seg_3",
+"ParentId": null,
+"Shape": "Sphere",
+"Position": [0, 0.5, -0.2],
+"Rotation": [0, 0, 0],
+"Scale": [1.1, 1.1, 1.2],
+"ColorHex": "#A0522D",
+"Material": "Metal",
+"Operation": "Union"
+},
+{
+"Id": "seg_4",
+"ParentId": null,
+"Shape": "Sphere",
+"Position": [0, 0.4, -1.4],
+"Rotation": [0, 0, 0],
+"Scale": [1.0, 1.0, 1.1],
+"ColorHex": "#8B4513",
+"Material": "Metal",
+"Operation": "Union"
+},
+{
+"Id": "seg_5",
+"ParentId": null,
+"Shape": "Sphere",
+"Position": [0, 0.3, -2.6],
+"Rotation": [0, 0, 0],
+"Scale": [0.8, 0.8, 1.0],
+"ColorHex": "#A0522D",
+"Material": "Metal",
+"Operation": "Union"
+},
+{
+"Id": "tail_spike",
+"ParentId": "seg_5",
+"Shape": "Cone",
+"Position": [0, 0, -0.6],
+"Rotation": [-90, 0, 0],
+"Scale": [0.2, 0.8, 0.2],
+"ColorHex": "#222222",
+"Material": "Metal",
+"Operation": "Union"
+},
+{
+"Id": "rust_spike_1",
+"ParentId": "seg_1",
+"Shape": "Cone",
+"Position": [0, 0.7, 0],
+"Rotation": [0, 0, 0],
+"Scale": [0.2, 0.5, 0.2],
+"ColorHex": "#4A2C2A",
+"Material": "Metal",
+"Operation": "Union"
+},
+{
+"Id": "rust_spike_2",
+"ParentId": "seg_2",
+"Shape": "Cone",
+"Position": [0, 0.7, 0],
+"Rotation": [0, 0, 0],
+"Scale": [0.2, 0.5, 0.2],
+"ColorHex": "#4A2C2A",
+"Material": "Metal",
+"Operation": "Union"
+}
+],
+"Timeline": [
+{
+"Time": 0.0,
+"Action": "Move",
+"TargetId": "crawler_head",
+"Value": [0, 1.2, 3.5],
+"Duration": 0.5
+},
+{
+"Time": 0.5,
+"Action": "Move",
+"TargetId": "crawler_head",
+"Value": [0, 0.5, 4.0],
+"Duration": 0.5
+},
+{
+"Time": 0.0,
+"Action": "Move",
+"TargetId": "seg_1",
+"Value": [0, 0.5, 2.2],
+"Duration": 0.5
+},
+{
+"Time": 0.5,
+"Action": "Move",
+"TargetId": "seg_1",
+"Value": [0, 1.1, 2.5],
+"Duration": 0.5
+},
+{
+"Time": 0.0,
+"Action": "Move",
+"TargetId": "seg_2",
+"Value": [0, 1.0, 1.0],
+"Duration": 0.5
+},
+{
+"Time": 0.5,
+"Action": "Move",
+"TargetId": "seg_2",
+"Value": [0, 0.4, 1.3],
+"Duration": 0.5
+},
+{
+"Time": 0.0,
+"Action": "Rotate",
+"TargetId": "mandible_l",
+"Value": [90, -50, 0],
+"Duration": 0.3
+},
+{
+"Time": 0.3,
+"Action": "Rotate",
+"TargetId": "mandible_l",
+"Value": [90, -20, 0],
+"Duration": 0.3
+}
+]
+}
