@@ -4,7 +4,7 @@ let terrain;
 let resources = 0;
 
 window.AresProtocol = {
-    resources: 5000,
+    resources: 10000,
     power: 100,
     powerMax: 100,
 

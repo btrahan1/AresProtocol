@@ -46,11 +46,25 @@ window.DroneManager = {
                     const deposit = window.ResourceSystem.getNearestDeposit(pos.x, pos.z);
                     if (deposit) {
                         drone.targetDeposit = deposit;
+                        // Claim the cargo capacity we intend to fill
+                        const claimAmount = Math.min(drone.maxCargo - drone.cargo, deposit.amount - deposit.claimed);
+                        drone.reservedAmount = claimAmount;
+                        deposit.claimed += claimAmount;
+
                         drone.state = 'MINING_MOVE';
                     }
                     break;
 
                 case 'MINING_MOVE':
+                    // Check if node was exhausted or over-claimed by others mid-flight
+                    if (drone.targetDeposit.isRegenerating || (drone.targetDeposit.amount <= 0 && drone.reservedAmount <= 0)) {
+                        // Release any claim and find another
+                        drone.targetDeposit.claimed -= drone.reservedAmount;
+                        drone.reservedAmount = 0;
+                        drone.state = 'IDLE';
+                        return;
+                    }
+
                     this.moveTo(drone, drone.targetDeposit.x, drone.targetDeposit.z);
                     const distToDeposit = Math.sqrt(Math.pow(pos.x - drone.targetDeposit.x, 2) + Math.pow(pos.z - drone.targetDeposit.z, 2));
                     if (distToDeposit < 2) {
@@ -64,9 +78,18 @@ window.DroneManager = {
                         const amount = Math.min(10, drone.targetDeposit.amount, drone.maxCargo - drone.cargo);
                         drone.cargo += amount;
                         drone.targetDeposit.amount -= amount;
+
+                        // Release from reservation as we physically take it
+                        const releaseFromReserved = Math.min(amount, drone.reservedAmount);
+                        drone.targetDeposit.claimed -= releaseFromReserved;
+                        drone.reservedAmount -= releaseFromReserved;
+
                         drone.lastActionTime = Date.now();
 
                         if (drone.cargo >= drone.maxCargo || drone.targetDeposit.amount <= 0) {
+                            // Clear any stray reservations (e.g. if node died)
+                            if (drone.targetDeposit) drone.targetDeposit.claimed -= drone.reservedAmount;
+                            drone.reservedAmount = 0;
                             drone.state = 'RETURN_MOVE';
                         }
                     }

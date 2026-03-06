@@ -28,6 +28,7 @@ window.ResourceSystem = {
                 id: i,
                 amount: 500,
                 maxAmount: 500,
+                claimed: 0,
                 isRegenerating: false,
                 x: x,
                 z: z
@@ -54,6 +55,7 @@ window.ResourceSystem = {
                 if (d.amount >= d.maxAmount) {
                     d.amount = d.maxAmount;
                     d.isRegenerating = false;
+                    d.claimed = 0; // Reset claimed on fresh node
                     d.material.diffuseColor = new BABYLON.Color3(0.1, 0.4, 0.8); // Turn Blue
                     d.material.emissiveColor = new BABYLON.Color3(0.05, 0.1, 0.2);
                 }
@@ -66,8 +68,8 @@ window.ResourceSystem = {
         let minDist = Infinity;
 
         this.deposits.forEach(d => {
-            // Only target nodes that are NOT currently regenerating
-            if (!d.isRegenerating && d.amount > 0) {
+            // Only target nodes that are NOT currently regenerating and have unclaimed resources
+            if (!d.isRegenerating && (d.amount - d.claimed) > 0) {
                 const dist = Math.sqrt(Math.pow(d.x - x, 2) + Math.pow(d.z - z, 2));
                 if (dist < minDist) {
                     minDist = dist;
