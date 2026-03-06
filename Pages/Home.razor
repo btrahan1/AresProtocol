@@ -13,103 +13,129 @@
             <p class="colony-subtitle">Sector 4 - Alpha Colony Hub</p>
         </div>
 
-        <div class="colony-stats">
-            <div class="stat-item health">
-                <span class="label">HQ INTEGRITY:</span>
-                <span class="value">@currentHealth %</span>
-            </div>
-            <div class="stat-item">
-                <span class="label">POWER:</span>
-                <span class="value">@currentPower / @currentPowerMax kW</span>
-            </div>
-            <div class="stat-item">
-                <span class="label">RESOURCES:</span>
-                <span class="value">@currentResources k</span>
-            </div>
-            <div class="stat-divider"></div>
-            <div class="stat-item oxygen">
-                <span class="label">OXYGEN:</span>
-                <span class="value">@currentO2 L</span>
-            </div>
-            <div class="stat-item water">
-                <span class="label">WATER:</span>
-                <span class="value">@currentWater L</span>
-            </div>
-            <div class="stat-item food">
-                <span class="label">FOOD:</span>
-                <span class="value">@currentFood KG</span>
-            </div>
-            <div class="stat-item population">
-                <span class="label">SETTLERS:</span>
-                <span class="value">@((int)currentPop) / @maxPop / 1000</span>
-            </div>
+        <div class="colony-stats @(isStatsVisible ? "" : "collapsed")">
+            <button class="btn-toggle-stats" @onclick="ToggleStats">
+                <i class="bi @(isStatsVisible ? "bi-chevron-right" : "bi-chevron-left")"></i>
+            </button>
             
-            @if (currentResearchLevel > 0)
-            {
-                <div class="stat-divider"></div>
-                <div class="stat-item research">
-                    <span class="label">RESEARCH LEVEL:</span>
-                    <span class="value">@currentResearchLevel (@(currentResearchLevel * 10)% BOOST)</span>
+            <div class="stats-content">
+                <div class="stat-item health">
+                    <span class="label">HQ INTEGRITY:</span>
+                    <span class="value">@currentHealth %</span>
                 </div>
-                @if (currentResearchLevel < 10)
-                {
-                    <button class="btn-command upgrade" @onclick="UpgradeResearch">UPGRADE TECH (COST: @((currentResearchLevel + 1) * 1)k)</button>
-                }
-            }
-            
-            @if (maxPop - currentPop >= 100)
-            {
+                <div class="stat-item">
+                    <span class="label">POWER:</span>
+                    <span class="value">@currentPower / @currentPowerMax kW</span>
+                </div>
+                <div class="stat-item">
+                    <span class="label">RESOURCES:</span>
+                    <span class="value">@currentResources k</span>
+                </div>
                 <div class="stat-divider"></div>
-                <button class="btn-command pulse" @onclick="CallTransport">AUTHORIZE ODYSSEY LANDING</button>
-            }
+                <div class="stat-item oxygen">
+                    <span class="label">OXYGEN:</span>
+                    <span class="value">@currentO2 L</span>
+                </div>
+                <div class="stat-item water">
+                    <span class="label">WATER:</span>
+                    <span class="value">@currentWater L</span>
+                </div>
+                <div class="stat-item food">
+                    <span class="label">FOOD:</span>
+                    <span class="value">@currentFood KG</span>
+                </div>
+                <div class="stat-item population">
+                    <span class="label">SETTLERS:</span>
+                    <span class="value">@((int)currentPop) / @maxPop / 1000</span>
+                </div>
+                
+                @if (currentResearchLevel > 0)
+                {
+                    <div class="stat-divider"></div>
+                    <div class="stat-item research">
+                        <span class="label">RESEARCH LEVEL:</span>
+                        <span class="value">@currentResearchLevel (@(currentResearchLevel * 10)% BOOST)</span>
+                    </div>
+                    @if (currentResearchLevel < 10)
+                    {
+                        <button class="btn-command upgrade" @onclick="UpgradeResearch">
+                            <i class="bi bi-cpu"></i> UPGRADE TECH (COST: @((currentResearchLevel + 1) * 1)k)
+                        </button>
+                    }
+                }
+                
+                @if (maxPop - currentPop >= 100)
+                {
+                    <div class="stat-divider"></div>
+                    <button class="btn-command pulse" @onclick="CallTransport">
+                        <i class="bi bi-rocket-takeoff"></i> AUTHORIZE ODYSSEY
+                    </button>
+                }
 
-            @if (currentPop >= 1000)
-            {
-                <div class="mission-success">MISSION ACCOMPLISHED: MARS COLONIZED</div>
-            }
+                @if (currentPop >= 1000)
+                {
+                    <div class="mission-success">MISSION ACCOMPLISHED: MARS COLONIZED</div>
+                }
+            </div>
         </div>
 
         <div class="build-menu">
             @if (isBaseEstablished)
             {
                 <h3 class="menu-title">COLONY EXPANSION</h3>
-                <div class="menu-grid">
-                    <button class="btn-build" @onclick='() => StartBuild("SOLAR_ARRAY")' title="Helios Solar Array: +25kW">
-                        <span class="name">HELIOS SOLAR</span>
-                        <span class="cost">500k</span>
-                    </button>
-                    <button class="btn-build" @onclick='() => StartBuild("ROVER_BAY")' title="Garage Rover Bay: +1 Mark V Rover">
-                        <span class="name">GARAGE ROVER</span>
-                        <span class="cost">750k</span>
-                    </button>
-                    <button class="btn-build" @onclick='() => StartBuild("SENTINEL_TURRET")' title="Sentinel Turret: Automated Defense">
-                        <span class="name">SENTINEL TURRET</span>
-                        <span class="cost">1000k</span>
-                    </button>
-                    <button class="btn-build" @onclick='() => StartBuild("ATMOSPHERIC_SCRUBBER")' title="Atmospheric Scrubber: +Oxygen">
-                        <span class="name">SCRUBBER</span>
-                        <span class="cost">1200k</span>
-                    </button>
-                    <button class="btn-build" @onclick='() => StartBuild("BIODOME")' title="BioDome Greenhouse: +Food (KG)">
-                        <span class="name">BIODOME</span>
-                        <span class="cost">1500k</span>
-                    </button>
-                    <button class="btn-build" @onclick='() => StartBuild("HYDROS_EXTRACTOR")' title="Hydros Water Extractor: +Water">
-                        <span class="name">EXTRACTOR</span>
-                        <span class="cost">1500k</span>
-                    </button>
-                    <button class="btn-build" @onclick='() => StartBuild("VANGUARD_HABITAT")' title="Vanguard Habitat: +10 Population">
-                        <span class="name">HABITAT</span>
-                        <span class="cost">2000k</span>
-                    </button>
-                    <button class="btn-build" @onclick='() => StartBuild("SCIENCE_HUB")' title="Zenith Science Hub: Tech Upgrades">
-                        <span class="name">SCIENCE HUB</span>
-                        <span class="cost">4000k</span>
-                    </button>
-                    <button class="btn-build danger" @onclick="CancelBuild">
-                        <span class="name">CANCEL</span>
-                        <span class="cost">---</span>
-                    </button>
+                <div class="menu-rows">
+                    <!-- Tech & Infrastructure Row -->
+                    <div class="menu-grid">
+                        <button class="btn-build" @onclick='() => StartBuild("SOLAR_ARRAY")' title="Helios Solar Array">
+                            <i class="bi bi-lightning-charge"></i>
+                            <span class="name">HELIOS SOLAR</span>
+                            <span class="cost">500k</span>
+                        </button>
+                        <button class="btn-build" @onclick='() => StartBuild("ROVER_BAY")' title="Garage Rover Bay">
+                            <i class="bi bi-truck-flatbed"></i>
+                            <span class="name">GARAGE ROVER</span>
+                            <span class="cost">750k</span>
+                        </button>
+                        <button class="btn-build" @onclick='() => StartBuild("SENTINEL_TURRET")' title="Sentinel Turret">
+                            <i class="bi bi-crosshair"></i>
+                            <span class="name">SENTINEL</span>
+                            <span class="cost">1000k</span>
+                        </button>
+                        <button class="btn-build" @onclick='() => StartBuild("SCIENCE_HUB")' title="Zenith Science Hub">
+                            <i class="bi bi-lightbulb"></i>
+                            <span class="name">SCIENCE HUB</span>
+                            <span class="cost">4000k</span>
+                        </button>
+                        <button class="btn-build danger" @onclick="CancelBuild">
+                            <i class="bi bi-x-circle"></i>
+                            <span class="name">CANCEL</span>
+                            <span class="cost">---</span>
+                        </button>
+                    </div>
+                    
+                    <!-- Life Support Row -->
+                    <div class="menu-grid">
+                        <button class="btn-build LS" @onclick='() => StartBuild("ATMOSPHERIC_SCRUBBER")' title="Atmospheric Scrubber">
+                            <i class="bi bi-wind"></i>
+                            <span class="name">SCRUBBER</span>
+                            <span class="cost">1200k</span>
+                        </button>
+                        <button class="btn-build LS" @onclick='() => StartBuild("BIODOME")' title="BioDome Greenhouse">
+                            <i class="bi bi-tree"></i>
+                            <span class="name">BIODOME</span>
+                            <span class="cost">1500k</span>
+                        </button>
+                        <button class="btn-build LS" @onclick='() => StartBuild("HYDROS_EXTRACTOR")' title="Hydros Extractor">
+                            <i class="bi bi-droplet"></i>
+                            <span class="name">EXTRACTOR</span>
+                            <span class="cost">1500k</span>
+                        </button>
+                        <button class="btn-build LS" @onclick='() => StartBuild("VANGUARD_HABITAT")' title="Vanguard Habitat">
+                            <i class="bi bi-houses"></i>
+                            <span class="name">HABITAT</span>
+                            <span class="cost">2000k</span>
+                        </button>
+                    </div>
                 </div>
             }
         </div>
@@ -118,10 +144,6 @@
             @if (!isBaseEstablished)
             {
                 <button class="btn-command" @onclick="EstablishCommandCenter">ESTABLISH COMMAND CENTER</button>
-            }
-            else
-            {
-                <div class="status-msg">COMMAND CENTER ACTIVE</div>
             }
         </div>
     </div>
@@ -177,10 +199,40 @@
         position: absolute;
         top: 40px;
         right: 40px;
-        background: rgba(40, 20, 10, 0.6);
+        background: rgba(40, 20, 10, 0.7);
         padding: 20px;
         border-right: 4px solid #ff8844;
-        backdrop-filter: blur(5px);
+        backdrop-filter: blur(10px);
+        transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        pointer-events: auto;
+    }
+
+    .colony-stats.collapsed {
+        transform: translateX(calc(100% - 30px));
+    }
+
+    .btn-toggle-stats {
+        position: absolute;
+        left: -30px;
+        top: 0;
+        bottom: 0;
+        width: 30px;
+        background: rgba(255, 136, 68, 0.4);
+        border: none;
+        color: white;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.2s;
+    }
+
+    .btn-toggle-stats:hover {
+        background: rgba(255, 136, 68, 0.8);
+    }
+
+    .stats-content {
+        min-width: 250px;
     }
 
     .stat-item.health {
@@ -221,11 +273,13 @@
 
     .build-menu {
         position: absolute;
-        bottom: 150px;
-        left: 40px;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%) scale(0.75);
+        transform-origin: bottom center;
         background: rgba(40, 20, 10, 0.7);
         padding: 20px;
-        border-left: 4px solid #ff8844;
+        border-top: 4px solid #ff8844;
         backdrop-filter: blur(8px);
         pointer-events: auto;
     }
@@ -235,6 +289,12 @@
         letter-spacing: 3px;
         margin: 0 0 15px 0;
         opacity: 0.9;
+    }
+
+    .menu-rows {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
     }
 
     .menu-grid {
@@ -259,6 +319,20 @@
         background: rgba(255, 136, 68, 0.3);
         border-color: #ff8844;
         transform: translateY(-2px);
+    }
+
+    .btn-build i {
+        font-size: 1.2rem;
+        margin-bottom: 5px;
+        color: #ffcc00;
+    }
+
+    .btn-build.LS i {
+        color: #4488ff;
+    }
+
+    .btn-build.danger i {
+        color: #ff3333;
     }
 
     .btn-build .name {
@@ -340,6 +414,7 @@
 
 @code {
     private bool isBaseEstablished = false;
+    private bool isStatsVisible = true;
     private int currentResources = 10000;
     private int currentPower = 100;
     private int currentPowerMax = 100;
@@ -358,6 +433,7 @@
         if (firstRender)
         {
             await JSRuntime.InvokeVoidAsync("AresProtocol.init", "renderCanvas");
+            isStatsVisible = true;
             
             // Start polling for resources, power, and health
             resourceTimer = new System.Threading.Timer(async _ => 
@@ -398,6 +474,11 @@
     {
         await JSRuntime.InvokeVoidAsync("AresProtocol.upgradeResearch");
         StateHasChanged();
+    }
+
+    private void ToggleStats()
+    {
+        isStatsVisible = !isStatsVisible;
     }
 
     private async Task StartBuild(string type)
